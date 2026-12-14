@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Аккаунты — NIET</title>
+    <link rel="stylesheet" th:href="@{/css/social.css}">
+    <script th:src="@{/js/social.js}" defer></script>
+</head>
+<body class="nt-app" th:attr="data-role=${sessionTheme}">
+<header th:replace="~{social-nav :: header}"></header>
+<main class="nt-main">
+    <h1>Переключить аккаунт</h1>
+    <p role="alert" class="nt-error" th:if="${error}" th:text="${error}"></p>
+
+    <section class="nt-list" aria-label="Подключённые аккаунты">
+        <article class="nt-panel nt-account" th:each="account : ${accounts}">
+            <div>
+                <strong th:text="${account.name}"></strong>
+                <span class="nt-role" th:text="${account.role}"></span>
+            </div>
+            <span class="nt-meta" th:if="${account.active}">Текущий аккаунт</span>
+            <div class="nt-actions" th:unless="${account.active}">
+                <form method="post" th:action="@{/profile/accounts/switch}">
+                    <input type="hidden" name="id" th:value="${account.id}">
+                    <button class="nt-button" type="submit">Переключиться</button>
+                </form>
+                <form method="post" th:action="@{/profile/accounts/remove}">
+                    <input type="hidden" name="id" th:value="${account.id}">
+                    <button class="nt-outline" type="submit">Отключить</button>
+                </form>
+            </div>
+        </article>
+    </section>
+
+    <form class="nt-panel nt-form" method="post" th:action="@{/profile/accounts/add}">
+        <h2>Подключить аккаунт</h2>
+        <p>Введи данные другого аккаунта NIET один раз. Подключённые аккаунты доступны до выхода.</p>
+        <label>Электронная почта
+            <input name="email" type="email" autocomplete="username" maxlength="190" required>
+        </label>
+        <label>Пароль
+            <input name="password" type="password" autocomplete="current-password" maxlength="72" required>
+        </label>
+        <button class="nt-button" type="submit">Подключить и переключиться</button>
+    </form>
+</main>
+<nav th:replace="~{social-nav :: nav('profile')}"></nav>
+</body>
+</html>

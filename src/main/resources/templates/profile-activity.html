@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="participation" aria-label="Отклики и участие">
+    <h2 th:text="${sessionTheme == 'ORGANIZATION' ? 'Входящие отклики' : 'Мои отклики'}"></h2>
+    <nav class="nt-tabs" aria-label="Статусы откликов">
+        <a th:href="@{/profile(tab='participation')}" th:attr="aria-current=${applicationStatus == '' ? 'page' : null}">Все</a>
+        <a th:href="@{/profile(tab='participation',status='ACCEPTED')}"
+           th:attr="aria-current=${applicationStatus == 'ACCEPTED' ? 'page' : null}">Принятые</a>
+        <a th:href="@{/profile(tab='participation',status='COMPLETED')}"
+           th:attr="aria-current=${applicationStatus == 'COMPLETED' ? 'page' : null}">Завершённые</a>
+    </nav>
+    <p class="nt-empty" th:if="${#lists.isEmpty(applications)}">Здесь пока нет откликов.</p>
+    <article class="nt-panel" th:each="participationRow : ${applications}">
+        <h3 th:text="${participationRow.title}"></h3>
+        <p>
+            <a class="nt-peer" th:if="${participationRow.peerId != null}"
+               th:href="@{/profile/{id}(id=${participationRow.peerId})}" th:text="${participationRow.peer}"></a>
+            <span th:unless="${participationRow.peerId != null}" th:text="${participationRow.peer}"></span>
+            <span class="nt-role" th:text="${participationRow.peerRole}"></span>
+        </p>
+        <p class="nt-status" th:text="${participationRow.statusLabel}"></p>
+        <form class="nt-actions" method="post" th:if="${sessionTheme == 'ORGANIZATION' and participationRow.status != 'REJECTED' and participationRow.status != 'COMPLETED'}"
+              th:action="@{/participation/{id}/status(id=${participationRow.id})}">
+            <button th:if="${participationRow.status == 'PENDING'}" class="nt-button" name="action" value="accept">Принять</button>
+            <button th:if="${participationRow.status == 'PENDING'}" class="nt-outline" name="action" value="reject">Отклонить</button>
+            <button th:if="${participationRow.status == 'ACCEPTED'}" class="nt-button" name="action" value="complete">Завершить участие</button>
+        </form>
+
+        <details th:if="${participationRow.canReview}">
+            <summary>Оставить оценку</summary>
+            <form class="nt-form" method="post" th:action="@{/participation/{id}/review(id=${participationRow.id})}">
+                <fieldset class="nt-ratings">
+                    <legend>Оценка от 1 до 5</legend>
+                    <label th:each="star : ${#numbers.sequence(1, 5)}">
+                        <input type="radio" name="stars" th:value="${star}" required>
+                        <span th:text="${star + ' ★'}"></span>
+                    </label>
+                </fieldset>
+                <label>Отзыв <textarea name="comment" maxlength="1000" rows="3" placeholder="Необязательно"></textarea></label>
+                <button class="nt-button" type="submit">Опубликовать отзыв</button>
+            </form>
+        </details>
+    </article>
+</section>
+
+<section th:fragment="reviews" aria-label="Отзывы">
+    <h2>Отзывы</h2>
+    <p class="nt-empty" th:if="${#lists.isEmpty(reviews)}">Отзывов пока нет.</p>
+    <article class="nt-panel" th:each="review : ${reviews}">
+        <a class="nt-peer" th:href="@{/profile/{id}(id=${review.authorId})}" th:text="${review.author}"></a>
+        <div class="nt-stars" th:attr="aria-label=${'Оценка ' + review.stars + ' из 5'}">
+            <span aria-hidden="true" th:each="star : ${#numbers.sequence(1, 5)}"
+                  th:text="${star <= review.stars ? '★' : '☆'}"></span>
+        </div>
+        <p class="nt-copy" th:unless="${#strings.isEmpty(review.comment)}" th:text="${review.comment}"></p>
+        <time class="nt-meta" th:attr="datetime=${review.time}" th:text="${#temporals.format(review.time, 'dd.MM.yyyy')}"></time>
+    </article>
+</section>
+</body>
+</html>
+

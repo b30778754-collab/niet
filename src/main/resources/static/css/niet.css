@@ -1,0 +1,346 @@
+/* ==================================
+   NIET — DESIGN SYSTEM
+================================== */
+
+:root {
+    --primary: #0646a8;
+    --primary-dark: #003783;
+    --primary-light: #e7f2f8;
+
+    --background: #f5f9fc;
+    --surface: #ffffff;
+    --text: #002552;
+    --muted: #586b7d;
+    --border: #dce8f0;
+
+    --radius: 20px;
+    --shadow: 0 12px 35px rgba(0, 37, 82, .08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* SIDEBAR */
+
+.niet-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.niet-sidebar {
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 32px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.niet-logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    padding: 0 15px;
+}
+
+.niet-logo span {
+    color: var(--primary);
+}
+
+.niet-slogan {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 5px 15px 35px;
+}
+
+.niet-menu {
+    display: grid;
+    gap: 8px;
+}
+
+.niet-menu a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 17px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #68647e;
+    transition: .25s;
+}
+
+.niet-menu a:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+    transform: translateX(4px);
+}
+
+.niet-menu a.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 8px 20px rgba(6, 70, 168, .2);
+}
+
+.niet-sidebar-bottom {
+    margin-top: auto;
+    padding: 20px 15px;
+    border-top: 1px solid var(--border);
+}
+
+/* MAIN */
+
+.niet-main {
+    padding: 28px 4%;
+    min-width: 0;
+}
+
+.niet-topbar {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.niet-search {
+    flex: 1;
+    max-width: 650px;
+    padding: 17px 22px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: white;
+    outline: none;
+    box-shadow: var(--shadow);
+}
+
+.niet-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.niet-icon-button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    transition: .2s;
+}
+
+.niet-icon-button:hover {
+    transform: translateY(-3px);
+    color: var(--primary);
+}
+
+/* BUTTONS */
+
+.niet-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: none;
+    padding: 15px 24px;
+    border-radius: 14px;
+    font-weight: 800;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.niet-btn-primary {
+    color: white;
+    background: linear-gradient(110deg, #0646a8, #2d5f43);
+    box-shadow: 0 10px 25px rgba(6, 70, 168, .22);
+}
+
+.niet-btn-outline {
+    color: var(--primary);
+    background: white;
+    border: 1px solid #629dbd;
+}
+
+.niet-btn:hover {
+    transform: translateY(-3px);
+}
+
+.niet-btn:active {
+    transform: scale(.97);
+}
+
+/* CARDS */
+
+.niet-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 25px;
+    transition: .3s;
+}
+
+.niet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(0, 37, 82, .13);
+}
+
+/* HERO */
+
+.niet-hero {
+    min-height: 350px;
+    border-radius: 28px;
+    padding: 50px;
+    overflow: hidden;
+    background:
+            linear-gradient(90deg, #ffffff 0%, #ffffffeb 45%, #e7f2f850 100%),
+            linear-gradient(130deg, #e5f0e8, #f5f9fc);
+    position: relative;
+}
+
+.niet-hero h1 {
+    font-size: clamp(34px, 4vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin: 0 0 20px;
+    max-width: 660px;
+}
+
+.niet-hero h1 span {
+    color: var(--primary);
+}
+
+.niet-hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 25px;
+}
+
+/* CATEGORIES */
+
+.niet-categories {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    margin: 28px 0;
+}
+
+.niet-category {
+    text-align: center;
+    padding: 24px 12px;
+    border-radius: 18px;
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: .3s;
+}
+
+.niet-category:hover {
+    transform: translateY(-7px);
+}
+
+.niet-category-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.niet-category strong {
+    font-size: 12px;
+    display: block;
+}
+
+/* ANIMATIONS */
+
+.niet-fade {
+    animation: nietFade .6s ease both;
+}
+
+@keyframes nietFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .niet-categories {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .niet-layout {
+        display: block;
+    }
+
+    .niet-sidebar {
+        position: relative;
+        height: auto;
+    }
+
+    .niet-main {
+        padding: 20px;
+    }
+
+    .niet-topbar {
+        flex-wrap: wrap;
+    }
+
+    .niet-search {
+        max-width: none;
+        width: 100%;
+    }
+
+    .niet-hero {
+        padding: 30px;
+    }
+
+    .niet-categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

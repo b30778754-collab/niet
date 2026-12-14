@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${screen == 'profile' ? 'Профиль — NIET' :
+                      (screen == 'compose' ? 'Добавить — NIET' : 'Главная — NIET')}">NIET</title>
+    <link rel="stylesheet" th:href="@{/css/social.css}">
+    <script th:src="@{/js/social.js}" defer></script>
+</head>
+<body class="nt-app" th:attr="data-role=${pageTheme ?: sessionTheme}">
+<header th:replace="~{social-nav :: header}"></header>
+<main class="nt-main">
+    <p class="nt-notice" role="status" th:if="${success}" th:text="${success}"></p>
+    <p class="nt-error" role="alert" th:if="${error}" th:text="${error}"></p>
+
+    <section th:if="${screen == 'feed'}" aria-labelledby="feed-heading">
+        <h1 id="feed-heading">Главная</h1>
+        <nav class="nt-tabs" aria-label="Виды публикаций">
+            <a th:href="@{/feed}" th:attr="aria-current=${kind != 'opportunities' ? 'page' : null}">Все</a>
+            <a th:href="@{/feed(kind='opportunities')}"
+               th:attr="aria-current=${kind == 'opportunities' ? 'page' : null}">Вакансии и объявления</a>
+        </nav>
+        <a class="nt-quick nt-panel" th:href="@{/compose}">Что хочешь опубликовать?</a>
+    </section>
+
+    <section th:if="${screen == 'compose'}" aria-labelledby="compose-heading">
+        <h1 id="compose-heading">Добавить</h1>
+        <nav class="nt-tabs" aria-label="Формы публикации" th:if="${organization}">
+            <a href="#publication">Публикация</a>
+            <a href="#vacancy">Вакансия или объявление</a>
+        </nav>
+        <form id="publication" class="nt-panel nt-form" method="post" enctype="multipart/form-data" th:action="@{/feed/create}">
+            <h2>Публикация</h2>
+            <label>Текст
+                <textarea name="content" rows="4" maxlength="2000" placeholder="Напиши, чем хочешь поделиться"></textarea>
+            </label>
+            <label>Фотография
+                <input type="file" name="photo" accept="image/jpeg,image/png">
+            </label>
+            <small>JPG или PNG, до 8 МБ. Можно добавить только фото.</small>
+            <button class="nt-button" type="submit">Опубликовать</button>
+        </form>
+
+        <form id="vacancy" class="nt-panel nt-form" th:if="${organization}"
+              method="post" enctype="multipart/form-data" th:action="@{/opportunities/create}">
+            <h2>Вакансия или объявление</h2>
+            <label>Название <input name="title" maxlength="150" required></label>
+            <label>Тип
+                <select name="category" required>
+                    <option value="VACANCY">Вакансия</option>
+                    <option value="INTERNSHIP">Стажировка</option>
+                    <option value="PRACTICE">Практика</option>
+                    <option value="VOLUNTEERING">Волонтёрство</option>
+                    <option value="SOCIAL_HELP">Социальная помощь</option>
+                </select>
+            </label>
+            <label>Город <input name="city" maxlength="100" required></label>
+            <label>Описание <textarea name="description" maxlength="3000" rows="5" required></textarea></label>
+            <label>Фотография <input type="file" name="photo" accept="image/jpeg,image/png"></label>
+            <button class="nt-button" type="submit">Опубликовать объявление</button>
+        </form>
+    </section>
+
+    <section th:if="${screen == 'profile'}" aria-labelledby="profile-heading">
+        <article class="nt-panel nt-profile">
+            <img class="nt-avatar nt-avatar-lg" th:if="${profile.avatar != null}"
+                 th:src="@{/media/avatars/{id}(id=${profile.id})}" alt="">
+            <span class="nt-avatar nt-avatar-lg" aria-hidden="true" th:unless="${profile.avatar != null}"
+                  th:text="${#strings.substring(profile.fullName, 0, 1)}"></span>
+            <div>
+                <span class="nt-role" th:text="${profileRole}"></span>
+                <h1 id="profile-heading" th:text="${profile.fullName}"></h1>
+                <p class="nt-rating" th:if="${rating.count > 0}">
+                    <span aria-hidden="true">★</span>
+                    <strong th:text="${#numbers.formatDecimal(rating.average, 1, 1)}"></strong>
+                    <span th:text="${'из 5 · ' + rating.count + ' оценок'}"></span>
+                </p>
+                <p class="nt-meta" th:unless="${rating.count > 0}">Пока нет оценок</p>
+                <p th:if="${!#strings.isEmpty(profile.city)}" th:text="${profile.city}"></p>
+                <p th:if="${!#strings.isEmpty(profile.specialization)}" th:text="${profile.specialization}"></p>
+            </div>
+            <p class="nt-copy" th:if="${!#strings.isEmpty(profile.bio)}" th:text="${profile.bio}"></p>
+        </article>
+
+        <div th:if="${ownProfile}">
+            <a class="nt-outline nt-account-link" th:href="@{/profile/accounts}">Переключить аккаунт</a>
+            <details class="nt-panel" id="edit-profile" th:attr="open=${error != null ? 'open' : null}">
+                <summary>Редактировать профиль</summary>
+                <form class="nt-form" method="post" enctype="multipart/form-data" th:action="@{/profile}">
+                    <label>Имя или название
+                        <input name="fullName" th:value="${profile.fullName}" minlength="2" maxlength="120" required>
+                    </label>
+                    <label>Город <input name="city" th:value="${profile.city}" maxlength="100"></label>
+                    <label>Специальность или сфера деятельности
+                        <input name="specialization" th:value="${profile.specialization}" maxlength="160">
+                    </label>
+                    <label>О себе <textarea name="bio" maxlength="500" rows="3" th:text="${profile.bio}"></textarea></label>
+                    <label>Новое фото профиля <input type="file" name="avatar" accept="image/jpeg,image/png"></label>
+                    <button class="nt-button" type="submit">Сохранить</button>
+                </form>
+            </details>
+            <form class="nt-logout" method="post" th:action="@{/logout}">
+                <button class="nt-link" type="submit">Выйти из аккаунта</button>
+            </form>
+        </div>
+        <nav class="nt-tabs" aria-label="Разделы профиля">
+            <a th:href="@{/profile/{id}(id=${profile.id})}"
+               th:attr="aria-current=${profileTab == 'posts' ? 'page' : null}">Публикации</a>
+            <a th:if="${ownProfile}" th:href="@{/profile(tab='favorites')}"
+               th:attr="aria-current=${profileTab == 'favorites' ? 'page' : null}">Избранное</a>
+            <a th:if="${ownProfile}" th:href="@{/profile(tab='participation')}"
+               th:attr="aria-current=${profileTab == 'participation' ? 'page' : null}">Отклики</a>
+            <a th:href="@{/profile/{id}(id=${profile.id},tab='reviews')}"
+               th:attr="aria-current=${profileTab == 'reviews' ? 'page' : null}">Отзывы</a>
+        </nav>
+        <section th:if="${profileTab == 'participation'}">
+            <div th:replace="~{profile-activity :: participation}"></div>
+        </section>
+        <section th:if="${profileTab == 'reviews'}">
+            <div th:replace="~{profile-activity :: reviews}"></div>
+        </section>
+    </section>
+
+    <section class="nt-list" th:if="${cards != null}" aria-label="Публикации">
+        <p class="nt-empty" th:if="${#lists.isEmpty(cards)}" th:text="${profileTab == 'favorites' ? 'В избранном пока ничего нет.' : 'Публикаций пока нет.'}"></p>
+        <article class="nt-card" th:each="card : ${cards}" th:attr="data-role=${card.role}">
+            <header class="nt-author">
+                <img class="nt-avatar" th:if="${card.avatar}" loading="lazy"
+                     th:src="@{/media/avatars/{id}(id=${card.authorId})}" alt="">
+                <span class="nt-avatar" aria-hidden="true" th:unless="${card.avatar}"
+                      th:text="${#strings.substring(card.authorName, 0, 1)}"></span>
+                <div>
+                    <a th:if="${card.authorId != null}" th:href="@{/profile/{id}(id=${card.authorId})}"
+                       th:text="${card.authorName}"></a>
+                    <strong th:unless="${card.authorId != null}" th:text="${card.authorName}"></strong>
+                    <span class="nt-role" th:text="${card.roleLabel}"></span>
+                </div>
+                <time th:attr="datetime=${card.entry.time}"
+                      th:text="${#temporals.format(card.entry.time, 'dd.MM.yyyy HH:mm')}"></time>
+            </header>
+            <h2 th:if="${card.entry.title != null}" th:text="${card.entry.title}"></h2>
+            <p class="nt-meta" th:if="${card.entry.category != null}"
+               th:text="${card.entry.category + ' · ' + card.entry.city}"></p>
+            <p class="nt-copy" th:unless="${#strings.isEmpty(card.entry.description)}"
+               th:text="${card.entry.description}"></p>
+            <img class="nt-photo" th:if="${card.entry.imagePath != null}" loading="lazy"
+                 th:src="@{${card.entry.imagePath}}" alt="Фотография публикации">
+            <div class="nt-actions nt-card-actions">
+            <form method="post" th:action="@{/favorites/{kind}/{id}(kind=${card.entry.kind().name()},id=${card.entry.id})}">
+                <input type="hidden" name="saved" th:value="${!card.favorite}">
+                <input type="hidden" name="from"
+                       th:value="${screen == 'profile' ? (profileTab == 'favorites' ? 'favorites' : 'profile') : (kind == 'opportunities' ? 'opportunities' : 'feed')}">
+                <input type="hidden" name="profileId" th:if="${profile != null}" th:value="${profile.id}">
+                <button class="nt-outline nt-bookmark" type="submit" th:attr="aria-pressed=${card.favorite}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+                    <span th:text="${card.favorite ? 'Убрать из избранного' : 'В избранное'}"></span>
+                </button>
+            </form>
+            <form th:if="${card.canApply}" method="post"
+                  th:action="@{/opportunities/{id}/apply(id=${card.entry.opportunityId})}">
+                <button class="nt-button" type="submit">Откликнуться</button>
+            </form>
+            </div>
+        </article>
+    </section>
+</main>
+<nav th:replace="~{social-nav :: nav(${screen})}"></nav>
+</body>
+</html>

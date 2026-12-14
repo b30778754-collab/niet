@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf.token}"><meta name="_csrf_header" th:content="${_csrf.headerName}">
+  <title>Сообщения — NIET</title>
+  <link rel="stylesheet" th:href="@{/css/messages.css}">
+  <link rel="stylesheet" th:href="@{/css/social.css}">
+  <script th:src="@{/js/messages.js}" defer></script>
+</head>
+<body class="nt-app nt-chat" th:attr="data-user-id=${chatUser.id},data-role=${sessionTheme}">
+<header th:replace="~{social-nav :: header}"></header>
+<div class="messenger-layout">
+  <main class="workspace">
+    <header class="page-heading"><h1>Сообщения</h1></header>
+    <div id="feedback" class="feedback" role="status" hidden></div>
+    <section class="messenger" aria-label="Личные сообщения">
+      <aside class="inbox">
+        <div class="inbox-title"><h2>Ваши диалоги</h2><button id="new-chat" class="icon-button" aria-label="Начать новый диалог" title="Новый диалог">＋</button></div>
+        <div class="tabs" aria-label="Списки"><button id="tab-chats" class="selected" aria-pressed="true">Диалоги</button><button id="tab-people" aria-pressed="false">Найти человека</button></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Поиск по имени" maxlength="120" aria-label="Поиск по имени"></label>
+        <div id="contact-list" class="contact-list" aria-label="Собеседники"><p class="list-note">Загружаем диалоги…</p></div>
+        <button id="more-contacts" class="text-button" hidden>Показать ещё</button>
+      </aside>
+      <section class="thread" aria-label="Переписка">
+        <div id="welcome" class="welcome"><!-- СИМВОЛ ПРИВЕТСТВИЯ: вставь SVG при необходимости. --><h2>Начните разговор</h2><p>Выберите диалог слева или найдите человека.<br>Здесь общаются студенты, волонтёры и организации.</p><button id="welcome-new" class="primary">Найти собеседника </button></div>
+        <header id="thread-header" class="thread-header" hidden><button id="back" class="icon-button back" aria-label="Вернуться к диалогам">←</button><div id="peer-avatar" class="avatar"></div><div><h2><a id="peer-name" th:attr="data-profile-url=@{/profile/}"></a></h2><p id="peer-role"></p></div><span class="private-label">Личный диалог</span></header>
+        <div id="message-scroll" class="message-scroll" hidden><button id="older" class="text-button" hidden>Ранние сообщения ↑</button><div id="message-list" role="log" aria-label="Сообщения"></div><p id="empty-thread" class="empty-thread" hidden>Сообщений пока нет. Поздоровайтесь первым!</p></div>
+        <form id="composer" class="composer" hidden><label class="sr-only" for="message">Ваше сообщение</label><textarea id="message" rows="2" maxlength="2000" placeholder="Напишите сообщение…" required></textarea><div class="composer-bottom"><small><span id="counter">0</span>/2000 · Enter — отправить, Shift+Enter — новая строка</small><button id="send" type="submit" class="primary">Отправить </button></div></form>
+      </section>
+    </section>
+  </main>
+</div>
+<nav th:replace="~{social-nav :: nav('messages')}"></nav>
+</body></html>
