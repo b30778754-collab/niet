@@ -1,0 +1,213 @@
+/* ===================================================================
+   NIET · Этно-основа
+   Шрифты, палитра, кыргызские орнаменты и общие анимации.
+   Подключается на всех страницах ПЕРВЫМ из этно-файлов.
+   =================================================================== */
+
+/* ---------- Шрифты (лежат в проекте, интернет не нужен) ---------- */
+/* Unbounded — заголовки и логотип. Поддерживает ң, ө, ү. */
+@font-face {
+    font-family: "Unbounded";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../fonts/unbounded-cyrillic-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+    font-family: "Unbounded";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../fonts/unbounded-cyrillic-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: "Unbounded";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../fonts/unbounded-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Manrope — основной текст. */
+@font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("../fonts/manrope-cyrillic-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("../fonts/manrope-cyrillic-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Палитра ---------- */
+/* Цвета логотипа + тёплые цвета кийиза (войлока) и флага. */
+:root {
+    --et-navy: #0b2148;
+    --et-blue: #0a4ab8;
+    --et-sky: #68a0c1;
+    --et-forest: #2c5a3e;
+    --et-leaf: #9aaf54;
+    --et-gold: #e8b10e;
+    --et-red: #c8102e;          /* кызыл — как на флаге */
+    --et-felt: #f8f3ea;         /* светлый войлок */
+    --et-felt-deep: #efe5d3;
+    --et-ink-soft: #55627a;
+
+    --et-font-head: "Unbounded", "Segoe UI", system-ui, sans-serif;
+    --et-font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+
+    --et-ease: cubic-bezier(.2, .8, .2, 1);
+    --et-shadow: 0 18px 50px -20px rgba(11, 33, 72, .35);
+    --et-shadow-sm: 0 8px 24px -12px rgba(11, 33, 72, .3);
+}
+
+/* ---------- Орнаменты ----------
+   Рисуются через mask, поэтому цвет задаётся обычным background
+   и меняется вместе с ролью пользователя. */
+.et-orn {
+    display: inline-block;
+    background: currentColor;
+    -webkit-mask: var(--et-shape) center / contain no-repeat;
+    mask: var(--et-shape) center / contain no-repeat;
+}
+.et-kochkor { --et-shape: url("../images/kochkor.svg"); }   /* кочкор мүйүз — бараньи рога */
+.et-tunduk  { --et-shape: url("../images/tunduk.svg"); }    /* түндүк — купол юрты */
+
+/* Полоса орнамента (как кайма шырдака) */
+.et-band {
+    display: block;
+    height: 18px;
+    background: currentColor;
+    -webkit-mask: url("../images/ornament-band.svg") left center / auto 100% repeat-x;
+    mask: url("../images/ornament-band.svg") left center / auto 100% repeat-x;
+}
+.et-band--move {
+    animation: et-band-slide 24s linear infinite;
+}
+
+/* Цветная лента с орнаментом другого цвета (как кайма кийиза):
+   <span class="et-ribbon" style="--rb-bg:...; --rb-fg:..."></span> */
+.et-ribbon {
+    position: relative;
+    display: block;
+    height: 18px;
+    background: var(--rb-bg, var(--et-red));
+    overflow: hidden;
+}
+.et-ribbon::after {
+    content: "";
+    position: absolute;
+    inset: 3px -64px 3px 0;
+    background: var(--rb-fg, var(--et-gold));
+    -webkit-mask: url("../images/ornament-band.svg") left center / auto 100% repeat-x;
+    mask: url("../images/ornament-band.svg") left center / auto 100% repeat-x;
+}
+.et-ribbon--move::after { animation: et-ribbon-slide 6s linear infinite; }
+@keyframes et-ribbon-slide { to { transform: translateX(-32px); } }
+
+/* Тонкий фон-узор шырдака */
+.et-pattern {
+    position: relative;
+    isolation: isolate;
+}
+.et-pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--et-pattern-color, var(--et-navy));
+    opacity: var(--et-pattern-opacity, .05);
+    -webkit-mask: url("../images/shyrdak-tile.svg") 0 0 / 120px repeat;
+    mask: url("../images/shyrdak-tile.svg") 0 0 / 120px repeat;
+}
+
+/* ---------- Появление при прокрутке ----------
+   Класс .et-reveal скрывает элемент, js/ethno.js добавляет .is-in. */
+.et-js .et-reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .8s var(--et-ease), transform .8s var(--et-ease);
+    transition-delay: var(--et-delay, 0s);
+}
+.et-js .et-reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Анимации ---------- */
+@keyframes et-band-slide { to { -webkit-mask-position: 640px center; mask-position: 640px center; } }
+@keyframes et-spin       { to { transform: rotate(360deg); } }
+@keyframes et-float      { 50% { transform: translateY(-12px); } }
+@keyframes et-rise       { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes et-pop        { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes et-shine      { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(220%) skewX(-20deg); } }
+@keyframes et-pulse      { 50% { transform: scale(1.06); opacity: .85; } }
+@keyframes et-marquee    { to { transform: translateX(-50%); } }
+
+/* Блик на кнопках */
+.et-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+.et-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+    z-index: 1;
+    pointer-events: none;
+}
+.et-shine:hover::after { animation: et-shine .9s var(--et-ease); }
+
+/* Логотип: знак + слово */
+.et-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--et-navy);
+    text-decoration: none;
+}
+.et-logo img {
+    width: 38px;
+    height: 38px;
+    transition: transform .8s var(--et-ease);
+}
+.et-logo:hover img { transform: rotate(120deg); }
+.et-logo span {
+    font-family: var(--et-font-head);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: .06em;
+}
+
+/* Уважение к настройке «меньше движения» */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .et-js .et-reveal { opacity: 1; transform: none; }
+}

@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="NIET (локально)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="kg.java.javaplatform.JavaApplication" />
+    <module name="niet" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=local" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

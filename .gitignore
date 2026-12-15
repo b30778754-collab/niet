@@ -16,7 +16,7 @@ target/
 *.pem
 *.p12
 *.pfx
-application-local.properties
+# application-local.properties хранится в репозитории: в нём нет паролей (локальная H2-база)
 application-prod.properties
 application-secrets.properties
 

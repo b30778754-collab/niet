@@ -22,7 +22,9 @@
 
 ## Исходники и оформление
 
-- Открой `pom.xml` в IntelliJ IDEA или VS Code как Maven-проект.
+- Открой папку проекта в IntelliJ IDEA и запусти конфигурацию **NIET (локально)**. Подробно — в `README.md`.
 - Для сборки из исходников выполни `mvn package`. Для запуска собранного JAR с локальной базой передай `--spring.profiles.active=local`.
-- Общая навигация и места для символов находятся в `src/main/resources/templates/social-nav.html`. Для логотипа добавь `src/main/resources/static/images/niet-logo.svg` и включи отмеченный тег в шаблоне. Ролевые цвета заданы в `src/main/resources/static/css/social.css`.
+- Общая шапка и нижнее меню находятся в `src/main/resources/templates/social-nav.html`, левая панель входа и регистрации — в `auth-side.html`.
+- Ролевые цвета заданы в `src/main/resources/static/css/social.css`, этно-оформление — в файлах `ethno-*.css`, `landing.css` и `auth.css`.
+- Логотип: `static/images/niet-mark.png` (знак) и `niet-logo.jpeg` (полный).
 - Для подключения существующей SQL Server базы запускай без профиля `local` и задай переменную окружения `DB_PASSWORD`. Настройки находятся в `src/main/resources/application.properties`. Исходные имена существующих таблиц сохранены для совместимости с прежними данными.

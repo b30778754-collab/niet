@@ -2,32 +2,27 @@
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
 <body>
 <header class="nt-top" th:fragment="header">
-    <a class="nt-brand" th:href="@{/feed}" aria-label="NIET — главная">
-        <!-- ЛОГОТИП: добавь static/images/niet-logo.svg и раскомментируй img.
-        <img th:src="@{/images/niet-logo.svg}" alt="" width="36" height="36">
-        -->
+    <span class="et-ribbon et-ribbon--move nt-ribbon" aria-hidden="true"></span>
+    <a class="et-logo nt-brand" th:href="@{/feed}" aria-label="NIET — главная">
+        <img th:src="@{/images/niet-mark.png}" alt="" width="34" height="34">
         <span>NIET</span>
     </a>
 </header>
 <nav class="nt-nav" aria-label="Главное меню" th:fragment="nav(active)">
     <a th:href="@{/feed}" th:attr="aria-current=${active == 'feed' ? 'page' : null}">
-        <!-- СИМВОЛ ГЛАВНОЙ: замени SVG на свой. -->
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z M9 20v-6h6v6"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4.5 20v-7.5C4.5 9 8 5.5 12 4c4 1.5 7.5 5 7.5 8.5V20M4.5 12.5h15M10 20v-4.5a2 2 0 0 1 4 0V20M12 4v2"/></svg>
         <span>Главная</span>
     </a>
     <a th:href="@{/messages}" th:attr="aria-current=${active == 'messages' ? 'page' : null}" data-niet-messages>
-        <!-- СИМВОЛ СООБЩЕНИЙ: замени SVG на свой. -->
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H4l1.8-3.5A8 8 0 1 1 21 11Z M8 10h8m-8 4h5"/></svg>
         <span>Сообщения</span>
         <b id="total-unread" class="nt-unread" hidden></b>
     </a>
     <a class="nt-add" th:href="@{/compose}" th:attr="aria-current=${active == 'compose' ? 'page' : null}">
-        <!-- СИМВОЛ ДОБАВЛЕНИЯ: замени SVG на свой. -->
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12m-6-6h12"/></svg>
         <span>Добавить</span>
     </a>
     <a th:href="@{/profile}" th:attr="aria-current=${active == 'profile' ? 'page' : null}">
-        <!-- СИМВОЛ ПРОФИЛЯ: замени SVG на свой. -->
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
         <span>Профиль</span>
     </a>

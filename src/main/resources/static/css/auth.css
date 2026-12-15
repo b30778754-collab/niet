@@ -1,0 +1,166 @@
+/* ===================================================================
+   NIET · Вход и регистрация (login.html, register.html, auth-side.html)
+   Нужен ethno-base.css.
+   =================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body.au {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(320px, 0.9fr) 1.1fr;
+    background: var(--et-felt);
+    color: var(--et-navy);
+    font: 16px/1.55 var(--et-font-body);
+    -webkit-font-smoothing: antialiased;
+}
+.au :focus-visible { outline: 3px solid var(--et-gold); outline-offset: 3px; }
+
+/* ---------- Левая декоративная панель ---------- */
+.au-side {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px clamp(24px, 4vw, 56px) 48px;
+    color: #fff;
+    background:
+        radial-gradient(circle at 70% 35%, rgba(232, 177, 14, .28), transparent 45%),
+        linear-gradient(160deg, var(--et-navy), #0b3a96);
+    overflow: hidden;
+    isolation: isolate;
+}
+.au-side::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #fff;
+    opacity: .07;
+    -webkit-mask: url("../images/shyrdak-tile.svg") 0 0 / 110px repeat;
+    mask: url("../images/shyrdak-tile.svg") 0 0 / 110px repeat;
+}
+.au-ribbon { position: absolute; top: 0; left: 0; right: 0; }
+.au-logo { color: #fff; animation: et-rise .7s var(--et-ease) both; }
+.au-art {
+    position: relative;
+    align-self: center;
+    width: min(80%, 360px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    animation: et-pop 1s var(--et-ease) .1s both;
+}
+.au-sun { position: absolute; inset: 0; color: var(--et-gold); animation: et-spin 70s linear infinite; }
+.au-art img {
+    position: relative;
+    width: 44%;
+    height: auto;
+    padding: 7%;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, .14), 0 20px 50px -10px rgba(0, 0, 0, .45);
+}
+.au-quote { display: grid; gap: 4px; animation: et-rise .8s var(--et-ease) .25s both; }
+.au-quote strong { font: 700 clamp(20px, 2.2vw, 28px)/1.2 var(--et-font-head); }
+.au-quote span { color: rgba(255, 255, 255, .7); }
+
+/* ---------- Форма ---------- */
+.au-main {
+    display: grid;
+    place-items: center;
+    padding: clamp(28px, 6vw, 72px) clamp(16px, 5vw, 56px);
+}
+.au-card {
+    width: min(100%, 520px);
+    animation: et-rise .8s var(--et-ease) .1s both;
+}
+.au-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--et-red); }
+.au-card h1 { margin: 10px 0 6px; font: 800 clamp(28px, 3.4vw, 40px)/1.1 var(--et-font-head); letter-spacing: -.02em; }
+.au-sub { margin: 0 0 26px; color: var(--et-ink-soft); }
+
+.au-form { display: grid; gap: 14px; }
+.au-form > label, .au-row > label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.au-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.au-form input:not([type="radio"]) {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid var(--et-felt-deep);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--et-navy);
+    font: 500 16px var(--et-font-body);
+    transition: border-color .25s, box-shadow .25s;
+}
+.au-form input::placeholder { color: #9aa3b5; }
+.au-form input:hover { border-color: #d6c7ac; }
+.au-form input:focus { outline: none; border-color: var(--et-blue); box-shadow: 0 0 0 4px rgba(10, 74, 184, .14); }
+
+/* Выбор роли — «плитки» с цветом роли */
+.au-roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+.au-roles legend { margin-bottom: 8px; padding: 0; font-weight: 700; font-size: 14px; }
+.au-role {
+    --c: var(--et-blue);
+    position: relative;
+    cursor: pointer;
+}
+.au-role[data-role="VOLUNTEER"] { --c: var(--et-forest); }
+.au-role[data-role="ORGANIZATION"] { --c: #2f6f93; }
+.au-role[data-role="HELP_SEEKER"] { --c: #8a6400; }
+.au-role input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.au-role span {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1.5px solid var(--et-felt-deep);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background .25s, color .25s, border-color .25s, transform .25s var(--et-ease);
+}
+.au-role:hover span { border-color: var(--c); transform: translateY(-2px); }
+.au-role input:checked + span { background: var(--c); border-color: var(--c); color: #fff; }
+.au-role input:focus-visible + span { outline: 3px solid var(--et-gold); outline-offset: 2px; }
+
+.au-err:empty { display: none; }
+.au-err { margin-top: -6px; color: var(--et-red); font-size: 13px; font-weight: 650; }
+
+.au-button {
+    margin-top: 6px;
+    padding: 15px 20px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--et-blue), #0b2f86);
+    color: #fff;
+    font: 750 16px var(--et-font-body);
+    cursor: pointer;
+    box-shadow: 0 12px 28px -12px rgba(10, 74, 184, .8);
+    transition: transform .3s var(--et-ease), box-shadow .3s;
+}
+.au-button:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -12px rgba(10, 74, 184, .9); }
+
+.au-notice { margin: 0 0 16px; padding: 12px 16px; border-radius: 14px; background: #e6f0e1; color: var(--et-forest); font-weight: 650; }
+.au-notice--error { background: #fde8eb; color: #9b0f26; }
+.au-switch { margin: 22px 0 0; color: var(--et-ink-soft); }
+.au-switch a { color: var(--et-blue); font-weight: 750; }
+
+/* ---------- Телефон ---------- */
+@media (max-width: 860px) {
+    body.au { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .au-side {
+        position: relative;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        padding: 30px 20px 22px;
+    }
+    .au-art { order: 2; width: 72px; margin-left: auto; }
+    .au-art img { box-shadow: none; }
+    .au-quote { display: none; }
+    .au-main { place-items: start center; }
+    .au-row { grid-template-columns: 1fr; }
+}

@@ -5,7 +5,11 @@
   <meta name="_csrf" th:content="${_csrf.token}"><meta name="_csrf_header" th:content="${_csrf.headerName}">
   <title>Сообщения — NIET</title>
   <link rel="stylesheet" th:href="@{/css/messages.css}">
+    <link rel="icon" type="image/png" th:href="@{/images/favicon.png}">
+    <link rel="stylesheet" th:href="@{/css/ethno-base.css}">
   <link rel="stylesheet" th:href="@{/css/social.css}">
+    <link rel="stylesheet" th:href="@{/css/ethno-app.css}">
+    <script th:src="@{/js/ethno.js}"></script>
   <script th:src="@{/js/messages.js}" defer></script>
 </head>
 <body class="nt-app nt-chat" th:attr="data-user-id=${chatUser.id},data-role=${sessionTheme}">
@@ -23,7 +27,7 @@
         <button id="more-contacts" class="text-button" hidden>Показать ещё</button>
       </aside>
       <section class="thread" aria-label="Переписка">
-        <div id="welcome" class="welcome"><!-- СИМВОЛ ПРИВЕТСТВИЯ: вставь SVG при необходимости. --><h2>Начните разговор</h2><p>Выберите диалог слева или найдите человека.<br>Здесь общаются студенты, волонтёры и организации.</p><button id="welcome-new" class="primary">Найти собеседника </button></div>
+        <div id="welcome" class="welcome"><span class="et-orn et-tunduk nt-welcome-sun" aria-hidden="true"></span><h2>Начните разговор</h2><p>Выберите диалог слева или найдите человека.<br>Здесь общаются студенты, волонтёры и организации.</p><button id="welcome-new" class="primary">Найти собеседника </button></div>
         <header id="thread-header" class="thread-header" hidden><button id="back" class="icon-button back" aria-label="Вернуться к диалогам">←</button><div id="peer-avatar" class="avatar"></div><div><h2><a id="peer-name" th:attr="data-profile-url=@{/profile/}"></a></h2><p id="peer-role"></p></div><span class="private-label">Личный диалог</span></header>
         <div id="message-scroll" class="message-scroll" hidden><button id="older" class="text-button" hidden>Ранние сообщения ↑</button><div id="message-list" role="log" aria-label="Сообщения"></div><p id="empty-thread" class="empty-thread" hidden>Сообщений пока нет. Поздоровайтесь первым!</p></div>
         <form id="composer" class="composer" hidden><label class="sr-only" for="message">Ваше сообщение</label><textarea id="message" rows="2" maxlength="2000" placeholder="Напишите сообщение…" required></textarea><div class="composer-bottom"><small><span id="counter">0</span>/2000 · Enter — отправить, Shift+Enter — новая строка</small><button id="send" type="submit" class="primary">Отправить </button></div></form>

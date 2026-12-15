@@ -2,8 +2,12 @@ package kg.java.javaplatform.web;
 
 import kg.java.javaplatform.user.Role;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ModelAttribute;
 
+/**
+ * Добавляет на каждую страницу роль вошедшего пользователя (для цветов оформления).
+ */
 @ControllerAdvice
 public class SocialTheme {
     @ModelAttribute("sessionTheme")
@@ -14,13 +18,8 @@ public class SocialTheme {
                 .findFirst().orElse("NEUTRAL");
     }
 
+    /** Название роли для интерфейса. Оставлено для совместимости — используйте {@link Role#getLabel()}. */
     public static String label(Role role) {
-        return switch (role) {
-            case VOLUNTEER -> "Волонтёр";
-            case ORGANIZATION -> "Компания / агентство";
-            case HELP_SEEKER -> "Нужна помощь";
-            case INTERNSHIP_STUDENT -> "Студент · стажировка";
-            case PRACTICE_STUDENT -> "Студент · практика";
-        };
+        return role.getLabel();
     }
 }

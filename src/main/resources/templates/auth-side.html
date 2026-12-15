@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Общая декоративная панель для страниц входа и регистрации -->
+<aside class="au-side" th:fragment="side">
+    <span class="et-ribbon et-ribbon--move au-ribbon" aria-hidden="true"></span>
+    <a th:href="@{/}" class="et-logo et-logo--light au-logo">
+        <img th:src="@{/images/niet-mark.png}" alt="" width="38" height="38">
+        <span>NIET</span>
+    </a>
+    <div class="au-art" aria-hidden="true">
+        <span class="et-orn et-tunduk au-sun"></span>
+        <img th:src="@{/images/niet-mark.png}" alt="" width="140" height="140">
+    </div>
+    <div class="au-quote">
+        <strong>Бир кадам — миң мүмкүнчүлүк.</strong>
+        <span>Один шаг — тысяча возможностей.</span>
+    </div>
+</aside>
+</body>
+</html>
